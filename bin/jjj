@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+jj root || exit 1
+
 cmd="${1:-show}"
 selected=$(
   jj log -r 'all()' --color=always \
