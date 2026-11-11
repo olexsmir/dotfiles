@@ -142,12 +142,14 @@ Config.map("n", "<leader>u", "<cmd>Undotree<cr>")
 Config.map("n", "<leader>n", "<cmd>e ~/org/todo.md<cr>")
 Config.map({ "n", "x" }, "<leader>z", "1z=")
 
-Config.map("n", "<A-h>", "<cmd>tabprev<cr>")
-Config.map("n", "<A-l>", "<cmd>tabnext<cr>")
 Config.map("n", "<C-h>", "<cmd>wincmd h<cr>")
 Config.map("n", "<C-j>", "<cmd>wincmd j<cr>")
 Config.map("n", "<C-k>", "<cmd>wincmd k<cr>")
 Config.map("n", "<C-l>", "<cmd>wincmd l<cr>")
+Config.map("n", "<A-h>", "<cmd>tabprev<cr>")
+Config.map("n", "<A-l>", "<cmd>tabnext<cr>")
+Config.map("t", "<A-h>", "<cmd>tabprev<cr>")
+Config.map("t", "<A-l>", "<cmd>tabnext<cr>")
 Config.map("t", "<C-h>", "<C-\\><C-N><C-w><C-h>")
 Config.map("t", "<C-j>", "<C-\\><C-N><C-w><C-j>")
 Config.map("t", "<C-k>", "<C-\\><C-N><C-w><C-k>")
@@ -397,18 +399,14 @@ do
     require("mini.ai").setup {}
     require("mini.bufremove").setup { silent = true }
     require("mini.comment").setup {}
-    -- require("mini.pairs").setup {}
+    require("mini.pairs").setup {}
     require("mini.splitjoin").setup {}
 
     local hi_words = require("mini.extra").gen_highlighter.words
     require("mini.hipatterns").setup {
       highlighters = {
         hex_color = require("mini.hipatterns").gen_highlighter.hex_color(),
-        fixme = hi_words({ "FIXME" }, "MiniHipatternsFixme"),
-        todo = { pattern = "TODO[(: ]", group = "MiniHipatternsTodo" },
-        note = hi_words({ "NOTE" }, "MiniHipatternsNote"),
-        hack = hi_words({ "HACK" }, "MiniHipatternsHack"),
-      },
+      }
     }
   end)
 
