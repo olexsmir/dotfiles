@@ -9,7 +9,7 @@ default-command = ["log", "-r", "stack()"]
 editor = ["nvim", "+$line"]
 pager = "delta"
 diff-editor = ":builtin"
-diff-formatter = ":git"
+diff-formatter = "difft"
 
 [signing]
 backend = "ssh"
@@ -21,12 +21,14 @@ private-commits = "private()"
 [remotes]
 upstream.auto-track-bookmarks = "main | master"
 origin.auto-track-bookmarks = "*"
+olexsmir.auto-track-bookmarks = "*"
 
 [aliases]
 jj = []
 e = ["edit"]
 a = ["absorb"]
 s = ["show"]
+re = ["rebase"]
 aba = ["abandon"]
 llog = ["log", "-r", ".."]
 tug = ["bookmark", "advance"]
@@ -77,3 +79,7 @@ patterns = ["glob:'**/*.sh'"]
 [fix.tools.ormolu]
 command = ["ormolu", "--no-cabal"]
 patterns = ["glob:'**/*.hs'"]
+
+[fix.tools.odinfmt]
+command = ["odinfmt"]
+patterns = ["glob:'**/*.odin'"]
