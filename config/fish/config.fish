@@ -1,8 +1,8 @@
-set -gx SHELL fish
 set -gx GOPATH $HOME/.local/share/go
 set -gx GOBIN $GOPATH/bin
 set -gx CARGO_HOME $HOME/.local/share/cargo
 set -gx RUSTUP_HOME $HOME/.local/share/rustup
+set -gx GHCUP_INSTALL_BASE_PREFIX $HOME/.local/share
 set -gx OPAMROOT $HOME/.local/share/opam
 set -gx NIX_PATH $HOME/.local/nix
 set -gx LEDGER_FILE $HOME/org/finance/2026.journal
@@ -12,7 +12,8 @@ fish_add_path -g $GOBIN
 fish_add_path -g $CARGO_HOME/bin
 fish_add_path -g $HOME/bin
 fish_add_path -g $HOME/.local/bin
-fish_add_path -g ~/.local/share/mise/shims
+fish_add_path -g $HOME/.local/share/.ghcup/bin
+fish_add_path -g $HOME/.local/share/mise/shims
 fish_add_path -P node_modules/.bin
 
 if type -q nvim
@@ -48,6 +49,9 @@ if status is-interactive
     alias ls "eza -l"
     alias la "ls -a"
     alias ll ls
+  end
+  if type -q go
+    alias got "go test"
   end
 
   if test "$TERM" = "xterm-kitty"

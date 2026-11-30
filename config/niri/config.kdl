@@ -102,6 +102,7 @@ workspace "laptop" { open-on-output "eDP-1"; }
 window-rule {
   match app-id="obsidian"
   match app-id="discord"
+  match app-id="vesktop"
   match app-id="org.mozilla.Thunderbird"
   match app-id="org.telegram.desktop"
   open-on-workspace "one"
@@ -179,9 +180,11 @@ binds {
   Mod+s { spawn "sioyek"; }
   Mod+d { spawn "noctalia" "msg" "notification-clear-active"; }
   Mod+m { spawn "Telegram"; }
+  Mod+z { spawn "whisrs" "toggle"; }
 
   Mod+Alt+l { spawn "noctalia" "msg" "session" "lock"; }
   Mod+Shift+Return { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+
 
   // func keys {{
   XF86AudioRaiseVolume allow-when-locked=true { spawn "noctalia" "msg" "volume-up"; }
