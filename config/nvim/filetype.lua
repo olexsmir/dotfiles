@@ -1,6 +1,5 @@
 vim.filetype.add {
   extension = {
-    lock = "yaml",
     gotmpl = "gotmpl",
     vil = "json",
   },
@@ -9,8 +8,5 @@ vim.filetype.add {
   },
   pattern = {
     ["%.env%.[%w_.-]+"] = "sh",
-    [".*Dockerfile.*"] = "dockerfile",
-    [".*/hypr/.+%.conf"] = "hyprlang",
-    [".*/kitty/.+%.conf"] = "kitty",
   },
 }

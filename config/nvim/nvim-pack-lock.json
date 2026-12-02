@@ -21,9 +21,9 @@
       "version": ">=0.0.0"
     },
     "nvim-treesitter": {
-      "rev": "19bdfc04f40ed2ccb3340591d125f759b0406875",
+      "rev": "42fc28ba918343ebfd5565147a42a26580579482",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
-      "version": "'main'"
+      "version": ">=0.0.0"
     },
     "nvim-treesitter-context": {
       "rev": "ed1cf48d5af252248c55f50b9427e8ce883a2c6b",

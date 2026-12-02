@@ -2,8 +2,7 @@
   "name": "snippets",
   "contributes": {
     "snippets": [
-      { "language": "go", "path": "./go.json" },
-      { "language": "ledger", "path": "./ledger.json" }
+      { "language": "go", "path": "./go.json" }
     ]
   }
 }
