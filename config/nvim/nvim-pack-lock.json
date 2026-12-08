@@ -5,25 +5,14 @@
       "src": "https://github.com/saghen/blink.cmp",
       "version": "1.0.0 - 2.0.0"
     },
-    "fidget.nvim": {
-      "rev": "e1a07a5e46fb65a45a0c76870140bd2d16a73ebf",
-      "src": "https://github.com/j-hui/fidget.nvim",
-      "version": ">=0.0.0"
-    },
-    "gitsigns.nvim": {
-      "rev": "944ef13cc8d8fe8b846c91f36041c8dfb85ca000",
-      "src": "https://github.com/lewis6991/gitsigns.nvim",
-      "version": ">=0.0.0"
-    },
     "mini.nvim": {
-      "rev": "1345d191bb3da9c7b0e977f4387c5761f9bff68d",
-      "src": "https://github.com/echasnovski/mini.nvim",
-      "version": ">=0.0.0"
+      "rev": "76b6d4f51eaa6c0ff9c6ca3e4495076f2cf98316",
+      "src": "https://github.com/echasnovski/mini.nvim"
     },
     "nvim-treesitter": {
-      "rev": "42fc28ba918343ebfd5565147a42a26580579482",
+      "rev": "a7250f678e38943f12cd72c6d962ad564626c0aa",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
-      "version": ">=0.0.0"
+      "version": "'main'"
     },
     "nvim-treesitter-context": {
       "rev": "ed1cf48d5af252248c55f50b9427e8ce883a2c6b",
@@ -31,7 +20,7 @@
       "version": ">=0.0.0"
     },
     "snacks.nvim": {
-      "rev": "ad9ede6a9cddf16cedbd31b8932d6dcdee9b716e",
+      "rev": "e620d0144be6c3fba16026e94a98d4a56d56f1d1",
       "src": "https://github.com/folke/snacks.nvim",
       "version": ">=0.0.0"
     },
@@ -49,11 +38,6 @@
       "rev": "3d188ed2113431cf8dac77be61b842acb64433d9",
       "src": "https://github.com/tpope/vim-surround",
       "version": "'master'"
-    },
-    "vim-wakatime": {
-      "rev": "cb7ba055330245b3a9d29f8bb4b82aeb2d52e580",
-      "src": "https://github.com/wakatime/vim-wakatime",
-      "version": ">=0.0.0"
     }
   }
 }

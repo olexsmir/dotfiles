@@ -1,5 +1,5 @@
-Config.map("n", "q", "<cmd>quit<cr>", true)
-Config.map("n", "dd", function()
+keymap("n", "q", "<cmd>quit<cr>", true)
+keymap("n", "dd", function()
   local line = vim.api.nvim_win_get_cursor(0)[1]
   local qflist = vim.fn.getqflist()
 

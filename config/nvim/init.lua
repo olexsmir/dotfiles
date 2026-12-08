@@ -3,7 +3,7 @@ vim.loader.enable()
 local function map(mode, from, to, buffer)
   vim.keymap.set(mode, from, to, { silent = true, buffer = buffer or false })
 end
-Config = { map = map }
+_G.keymap = map
 local grp = vim.api.nvim_create_augroup("olexsmir", { clear = true })
 local function autocmd(ev, opts)
   vim.api.nvim_create_autocmd(ev, vim.tbl_extend("force", { group = grp }, opts))
@@ -32,13 +32,13 @@ vim.schedule(function()
   }
 end)
 
-vim.cmd.colorscheme "kolir"
+vim.cmd.colorscheme "neobones"
 
 vim.o.smartindent = true
 vim.o.expandtab = true
-vim.o.shiftwidth = 4
-vim.o.softtabstop = 4
-vim.o.tabstop = 4
+vim.o.shiftwidth = 2
+vim.o.softtabstop = 2
+vim.o.tabstop = 2
 
 -- TODO: some of those could possibly be removed
 vim.o.exrc = true
@@ -73,7 +73,7 @@ vim.o.ruler = true
 vim.o.rulerformat = "%45(%=%{%v:lua.require'ruler'()%}%)"
 
 vim.o.list = true
-vim.opt.listchars = {
+vim.o.listchars = {
   space = "·",
   trail = "~",
   tab = "│·",
@@ -117,21 +117,26 @@ end)
 for _, k in ipairs { "grn", "grr", "grx", "gri", "grt" } do vim.keymap.del("n", k) end
 vim.keymap.del({ "n", "x" }, "gra")
 
-map("i", "<c-r><c-d>", "<c-r>=strftime('%F')<cr>")
-
-map("t", "<esc><esc>", "<C-\\><C-n>")
-map("i", "jk", "<esc>")
-map("n", "gd", "<C-]>") -- tags ux
-map("n", "<C-d>", "<C-d>zz")
-map("n", "<C-u>", "<C-u>zz")
 map("n", "<leader>q", "<cmd>quit!<cr>")
 map("n", "<leader>w", "<cmd>update<cr>")
 map("n", "<leader>h", "<cmd>nohlsearch<cr>")
 map("n", "<leader>u", "<cmd>Undotree<cr>")
 map("n", "<leader>n", "<cmd>e ~/org/todo.md<cr>")
 map({ "n", "x" }, "<leader>z", "1z=")
+map("n", "<C-b>", "<cmd>Compile<cr>")
+
+map("i", "<c-r><c-d>", "<c-r>=strftime('%F')<cr>")
+map("t", "<esc><esc>", "<C-\\><C-n>")
+map("i", "jk", "<esc>")
+map("n", "gd", "<C-]>") -- tags ux
+map("n", "<C-d>", "<C-d>zz")
+map("n", "<C-u>", "<C-u>zz")
 map("v", "<", "<gv")
 map("v", ">", ">gv")
+map("n", "<A-j>", ":move .+1<CR>==")
+map("n", "<A-k>", ":move .-2<CR>==")
+map("v", "<A-j>", ":move '>+1<CR>gv-gv")
+map("v", "<A-k>", ":move '<-2<CR>gv-gv")
 
 map("n", "<C-h>", "<cmd>wincmd h<cr>")
 map("n", "<C-j>", "<cmd>wincmd j<cr>")
@@ -174,7 +179,7 @@ for _, p in ipairs {
 } do vim.g["loaded_" .. p] = 1 end
 
 vim.cmd.packadd "nvim.undotree"
-vim.cmd.packadd "cfilter"
+-- vim.cmd.packadd "cfilter"
 
 vim.schedule(function()
   -- ln -s ~/code/gopher.nvim ~/.local/share/nvim/site/pack/my-plugins/opt/gopher.nvim
@@ -198,33 +203,20 @@ aucmd("PackChanged", "*", function(ev)
 end)
 
 vim.pack.add {
-  { src = "https://github.com/tpope/vim-surround",                      version = "master" },
-  { src = "https://github.com/tpope/vim-speeddating",                   version = "master" },
-  { src = "https://github.com/tpope/vim-repeat",                        version = "master" },
-  { src = "https://github.com/wakatime/vim-wakatime",                   version = vim.version.range "*" },
-  { src = "https://github.com/j-hui/fidget.nvim",                       version = vim.version.range "*" },
-  { src = "https://github.com/nvim-treesitter/nvim-treesitter",         version = vim.version.range "*" },
+  { src = "https://github.com/tpope/vim-surround", version = "master" },
+  { src = "https://github.com/tpope/vim-speeddating", version = "master" },
+  { src = "https://github.com/tpope/vim-repeat", version = "master" },
+  { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
   { src = "https://github.com/nvim-treesitter/nvim-treesitter-context", version = vim.version.range "*" },
-  { src = "https://github.com/folke/snacks.nvim",                       version = vim.version.range "*" },
-  { src = "https://github.com/lewis6991/gitsigns.nvim",                 version = vim.version.range "*" },
-  { src = "https://github.com/echasnovski/mini.nvim",                   version = vim.version.range "*" },
-  { src = "https://github.com/saghen/blink.cmp",                        version = vim.version.range "1.*" },
-
+  { src = "https://github.com/folke/snacks.nvim", version = vim.version.range "*" },
+  { src = "https://github.com/echasnovski/mini.nvim" },
+  { src = "https://github.com/saghen/blink.cmp", version = vim.version.range "1.*" },
 }
 
 vim.schedule(function() require("treesitter-context").setup { max_lines = 3 } end)
 aucmd("FileType", "*", function(ev)
   if not ev.match or ev.match == "" or ev.match == "text" then vim.treesitter.stop() end
   pcall(vim.treesitter.start, ev.buf)
-end)
-
-vim.schedule(function()
-  require("fidget").setup {
-    progress = { display = {
-      render_limit = 2,
-      done_ttl = 2,
-    } },
-  }
 end)
 
 do
@@ -234,11 +226,7 @@ do
   map("n", "<leader>b", wrap("picker", "buffers"))
   map("n", "<leader>d", wrap("picker", "diagnostics"))
   map("n", "<leader>f", wrap("picker", "smart"))
-  map("n", "<leader>sd", wrap("picker", "git_diff"))
   map("n", "<leader>sg", wrap("picker", "grep", { args = { "-i" } }))
-  map("n", "<leader>sh", wrap("picker", "help"))
-  map("n", "<leader>sr", wrap("picker", "recent"))
-  map("n", "<leader>ss", wrap("picker", "resume"))
   map("n", "<leader>st", wrap("picker", "tags"))
   require("snacks").setup {
     picker = {
@@ -256,27 +244,6 @@ do
         spelling = { layout = { preset = "ivy" } },
         smart = { multi = { "buffers", "files" } },
       },
-    },
-  }
-end
-
-do
-  local function wrap(fn)
-    return function() return require("gitsigns")[fn]() end
-  end
-  map("n", "]g", wrap "next_hunk")
-  map("n", "[g", wrap "prev_hunk")
-  map("n", "<leader>gs", wrap "stage_hunk")
-  map("n", "<leader>gS", wrap "undo_stage_hunk")
-  map("n", "<leader>gr", wrap "reset_hunk")
-  map("n", "<leader>gb", wrap "blame")
-  require("gitsigns").setup {
-    numhl = true,
-    signcolumn = false,
-    current_line_blame = true,
-    current_line_blame_opts = {
-      virt_text_pos = "eol",
-      delay = 300,
     },
   }
 end
@@ -306,8 +273,10 @@ do
     require("mini.ai").setup {}
     require("mini.bufremove").setup { silent = true }
     require("mini.comment").setup {}
+    require("mini.diff").setup { view = { signs = { add = "┆", change = "┆", delete = "┆" } } }
     require("mini.pairs").setup {}
     require("mini.splitjoin").setup {}
+    require("mini.hipatterns").setup {}
   end)
 
   require("mini.icons").setup {}
@@ -350,7 +319,7 @@ do -- TODO: drop me
 end
 
 --- lsp ==============================================================
-vim.lsp.enable { "clerk", "gleam", "gopls", "lua_ls", "ts_ls" }
+vim.lsp.enable { "clerk", "gleam", "gopls", "lua_ls" }
 aucmd("LspAttach", nil, function(ev)
   local buf = ev.buf
   local client = vim.lsp.get_client_by_id(ev.data.client_id)

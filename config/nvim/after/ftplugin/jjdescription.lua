@@ -1,3 +1,3 @@
 vim.opt_local.spell = true
 
-Config.map("n", "q", "<cmd>wq<cr>", true)
+keymap("n", "q", "<cmd>wq<cr>", true)

@@ -1,1 +1,1 @@
-Config.map("n", "q", "<cmd>quit<cr>", true)
+keymap("n", "q", "<cmd>quit<cr>", true)

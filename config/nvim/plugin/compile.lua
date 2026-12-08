@@ -1,6 +1,6 @@
 if vim.g.loaded_compile_plugin ~= nil then return end
 vim.g.loaded_compile_plugin = true
-vim.g.compile_timeout = 10
+vim.g.compile_timeout = 180
 
 local compile_buf, compile_chan, running_job, last_cmd
 local run_id, raw_output = 0, {}
@@ -114,9 +114,13 @@ local function run(cmd)
   local width = vim.api.nvim_win_is_valid(win) and vim.api.nvim_win_get_width(win) or 80
   local height = vim.api.nvim_win_is_valid(win) and vim.api.nvim_win_get_height(win) or 24
 
+  local env = vim.fn.environ()
+  env.PAGER = "cat"
+
   -- redirect stdin to /dev/null so soammnds that read input get EOF instead of hanging
   local job = vim.fn.jobstart({ 'sh', '-c', 'exec </dev/null; exec "$@"', '--', vim.o.shell, '-c', cmd }, {
     cwd = vim.fn.getcwd(),
+    env = env,
     width = width,
     height = height,
     pty = true,
@@ -143,6 +147,8 @@ local function run(cmd)
           label = 'Compilation finished'
         end
         send(chan, '\n' .. footer(label, code, started) .. '\n')
+
+        if code ~= 0 or timed_out then populate_quickfix() end
       end)
     end,
   })

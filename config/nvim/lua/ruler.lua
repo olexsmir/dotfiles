@@ -20,12 +20,12 @@ local function diagnostics()
 end
 
 local function git_diff()
-  local diff = vim.b.gitsigns_status_dict
+  local diff = vim.b.minidiff_summary
   if diff == nil then return "" end
   return join {
-    (diff.added ~= nil and diff.added > 0) and ("%#GitSignsAdd#+" .. diff.added .. "%*") or "",
-    (diff.changed ~= nil and diff.changed > 0) and ("%#GitSignsChange#~" .. diff.changed .. "%*") or "",
-    (diff.removed ~= nil and diff.removed > 0) and ("%#GitSignsDelete#-" .. diff.removed .. "%*") or "",
+    (diff.add ~= nil and diff.add > 0) and ("%#MiniDiffSignAdd#+" .. diff.add.. "%*") or "",
+    (diff.change ~= nil and diff.change > 0) and ("%#MiniDiffSignChange#~" .. diff.change.. "%*") or "",
+    (diff.delete ~= nil and diff.delete > 0) and ("%#MiniDiffSignDelete#-" .. diff.delete .. "%*") or "",
   }
 end
 

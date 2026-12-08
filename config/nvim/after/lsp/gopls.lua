@@ -4,7 +4,7 @@ return {
   filetypes = { "go", "gomod", "gosum", "gowork", "gotmpl" },
   root_markers = { "go.mod", "go.work" },
   on_attach = function(_, buf)
-    Config.map("n", "<leader>lf", function()
+    keymap("n", "<leader>lf", function()
       vim.lsp.buf.format()
 
       local params = vim.lsp.util.make_range_params(0, "utf-8")

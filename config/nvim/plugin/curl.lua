@@ -154,9 +154,7 @@ local function curl_execute()
 
   if running_request then running_request:kill(15) end
 
-  local req
-  req = vim.system({ vim.o.shell, "-c", command }, { text = true }, function(result)
-    if req ~= running_request then return end
+  local req = vim.system({ vim.o.shell, "-c", command }, { text = true }, function(result)
     running_request = nil
     local output = vim.iter({ result.stdout, result.stderr }):filter(function(s) return s and s ~= "" end):join "\n\n"
     if output == "" then output = "curl exited with code " .. result.code end
