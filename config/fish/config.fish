@@ -4,6 +4,7 @@ set -gx CARGO_HOME $HOME/.local/share/cargo
 set -gx RUSTUP_HOME $HOME/.local/share/rustup
 set -gx GHCUP_INSTALL_BASE_PREFIX $HOME/.local/share
 set -gx OPAMROOT $HOME/.local/share/opam
+set -gx npm_config_cache $HOME/.local/share/npm
 set -gx NIX_PATH $HOME/.local/nix
 set -gx LEDGER_FILE $HOME/org/finance/2026.journal
 set -gx RIPGREP_CONFIG_PATH $HOME/.config/rgrc
