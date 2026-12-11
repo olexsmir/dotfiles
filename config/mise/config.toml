@@ -1,14 +1,15 @@
 [tools]
 usage = "latest"
 deno = { version = "latest", lazy = true }
-node = "latest"
 gleam = { version = "latest", lazy = true }
 go = "latest"
 golangci-lint = { version = "latest", lazy = true }
 hledger = { version = "latest", lazy = true }
 lua-language-server = "latest"
+node = "latest"
+odin = "latest"
+tinygo = "latest"
 "github:anomalyco/opencode" = { version = "latest" }
-opam = { version = "latest", asset_pattern = "opam-*-{gnu_arch}-{os}" }
 "npm:@earendil-works/pi-coding-agent" = "latest"
 
 [settings]

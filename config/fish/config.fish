@@ -54,9 +54,4 @@ if status is-interactive
   if type -q go
     alias got "go test"
   end
-
-  if test "$TERM" = "xterm-kitty"
-    alias ssh "kitty +kitten ssh"
-    alias icat "kitty +kitten icat"
-  end
 end

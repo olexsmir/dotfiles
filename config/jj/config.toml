@@ -56,30 +56,10 @@ draft_commit_description = "builtin_draft_commit_description_with_diff"
 [template-aliases]
 "format_timestamp(timestamp)" = "timestamp.ago()"
 
-[fix.tools.stylua]
-command = ["stylua", "-"]
-patterns = ["glob:'**/*.lua'"]
-
-[fix.tools.gofumpt]
-command = ["gofumpt"]
-patterns = ["glob:'**/*.go'"]
-
-[fix.tools.goimports]
-command = ["goimports"]
-patterns = ["glob:'**/*.go'"]
-
-[fix.tools.gleam]
-command = ["gleam", "format", "--stdin"]
-patterns = ["glob:'**/*.gleam'"]
-
-[fix.tools.shfmt]
-command = ["shfmt"]
-patterns = ["glob:'**/*.sh'"]
-
-[fix.tools.ormolu]
-command = ["ormolu", "--no-cabal"]
-patterns = ["glob:'**/*.hs'"]
-
-[fix.tools.odinfmt]
-command = ["odinfmt"]
-patterns = ["glob:'**/*.odin'"]
+[fix.tools]
+gofumpt = { command = ["gofumpt"], patterns = ["glob:'**/*.go'"] }
+goimports = { command = ["goimports"], patterns = ["glob:'**/*.go'"] }
+odinfmt  = { command = ["odinfmt"], patterns = ["glob:'**/*.odin'"] }
+stylua = { command = ["stylua", "-"], patterns = ["glob:'**/*.lua'"] }
+gleam = { command = ["gleam", "format", "--stdin"], patterns = ["glob:'**/*.gleam'"] }
+shfmt = { command = ["shfmt"], patterns = ["glob:'**/*.sh'"] }
