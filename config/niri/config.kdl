@@ -185,7 +185,6 @@ binds {
   Mod+Alt+l { spawn "noctalia" "msg" "session" "lock"; }
   Mod+Shift+Return { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
 
-
   // func keys {{
   XF86AudioRaiseVolume allow-when-locked=true { spawn "noctalia" "msg" "volume-up"; }
   XF86AudioLowerVolume allow-when-locked=true { spawn "noctalia" "msg" "volume-down"; }

@@ -5,7 +5,7 @@ Wants = power-profiles-daemon.service
 
 [Service]
 Type = simple
-ExecStart = /home/olex/bin/power-monitor.sh
+ExecStart = /home/olex/.local/bin/power-monitor.sh
 Restart = on-failure
 RestartSec = 5s
 

@@ -165,6 +165,9 @@ map("n", "<C-q>", function()
   vim.cmd.copen()
 end)
 
+local ms_ns = vim.api.nvim_create_namespace "nvim.multicursor"
+map("n", "<C-space>", function() vim.api.nvim_buf_clear_namespace(0, ms_ns, 0, -1) end)
+
 --- plugins  =========================================================
 vim.g.loaded_perl_provider = 0
 vim.g.loaded_ruby_provider = 0
@@ -203,14 +206,14 @@ aucmd("PackChanged", "*", function(ev)
 end)
 
 vim.pack.add {
-  { src = "https://github.com/tpope/vim-surround", version = "master" },
-  { src = "https://github.com/tpope/vim-speeddating", version = "master" },
-  { src = "https://github.com/tpope/vim-repeat", version = "master" },
-  { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
-  { src = "https://github.com/nvim-treesitter/nvim-treesitter-context", version = vim.version.range "*" },
   { src = "https://github.com/folke/snacks.nvim", version = vim.version.range "*" },
-  { src = "https://github.com/echasnovski/mini.nvim" },
   { src = "https://github.com/saghen/blink.cmp", version = vim.version.range "1.*" },
+  { src = "https://github.com/echasnovski/mini.nvim", version = vim.version.range "*" },
+  { src = "https://github.com/nvim-treesitter/nvim-treesitter-context", version = vim.version.range "*" },
+  "https://github.com/nvim-treesitter/nvim-treesitter",
+  "https://github.com/tpope/vim-repeat",
+  "https://github.com/tpope/vim-speeddating",
+  "https://github.com/tpope/vim-surround",
 }
 
 vim.schedule(function() require("treesitter-context").setup { max_lines = 3 } end)
@@ -220,14 +223,13 @@ aucmd("FileType", "*", function(ev)
 end)
 
 do
-  local function wrap(mod, fn, opts)
-    return function() return Snacks[mod][fn](opts or {}) end
-  end
+  local function wrap(mod, fn, opts) return function() return Snacks[mod][fn](opts or {}) end end
   map("n", "<leader>b", wrap("picker", "buffers"))
   map("n", "<leader>d", wrap("picker", "diagnostics"))
   map("n", "<leader>f", wrap("picker", "smart"))
   map("n", "<leader>sg", wrap("picker", "grep", { args = { "-i" } }))
   map("n", "<leader>st", wrap("picker", "tags"))
+  map("n", "<leader>ss", wrap("picker", "resume"))
   require("snacks").setup {
     picker = {
       enabled = true,

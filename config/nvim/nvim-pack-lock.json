@@ -6,13 +6,13 @@
       "version": "1.0.0 - 2.0.0"
     },
     "mini.nvim": {
-      "rev": "76b6d4f51eaa6c0ff9c6ca3e4495076f2cf98316",
-      "src": "https://github.com/echasnovski/mini.nvim"
+      "rev": "f611abdd2ce4fc5851ff971b914848c98054fe46",
+      "src": "https://github.com/echasnovski/mini.nvim",
+      "version": ">=0.0.0"
     },
     "nvim-treesitter": {
-      "rev": "a7250f678e38943f12cd72c6d962ad564626c0aa",
-      "src": "https://github.com/nvim-treesitter/nvim-treesitter",
-      "version": "'main'"
+      "rev": "194492ac65136f5ad94e1815624cc8c2c59851c1",
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
     "nvim-treesitter-context": {
       "rev": "ed1cf48d5af252248c55f50b9427e8ce883a2c6b",
@@ -26,18 +26,15 @@
     },
     "vim-repeat": {
       "rev": "65846025c15494983dafe5e3b46c8f88ab2e9635",
-      "src": "https://github.com/tpope/vim-repeat",
-      "version": "'master'"
+      "src": "https://github.com/tpope/vim-repeat"
     },
     "vim-speeddating": {
       "rev": "c17eb01ebf5aaf766c53bab1f6592710e5ffb796",
-      "src": "https://github.com/tpope/vim-speeddating",
-      "version": "'master'"
+      "src": "https://github.com/tpope/vim-speeddating"
     },
     "vim-surround": {
       "rev": "3d188ed2113431cf8dac77be61b842acb64433d9",
-      "src": "https://github.com/tpope/vim-surround",
-      "version": "'master'"
+      "src": "https://github.com/tpope/vim-surround"
     }
   }
 }

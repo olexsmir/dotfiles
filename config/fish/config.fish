@@ -11,7 +11,6 @@ set -gx RIPGREP_CONFIG_PATH $HOME/.config/rgrc
 
 fish_add_path -g $GOBIN
 fish_add_path -g $CARGO_HOME/bin
-fish_add_path -g $HOME/bin
 fish_add_path -g $HOME/.local/bin
 fish_add_path -g $HOME/.local/share/.ghcup/bin
 fish_add_path -g $HOME/.local/share/mise/shims

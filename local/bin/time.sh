@@ -32,7 +32,7 @@ unblock_sites() {
 update_tmux() {
   [[ -z "${TMUX:-}" ]] && return
   local curr=$(tmux show -gqv status-right 2>/dev/null || true)
-  local clean=${curr#"#(/home/olex/bin/time.sh status)" }
+  local clean=${curr#"#(/home/olex/.local/bin/time.sh status)" }
   if [[ -n "${1:-}" ]]
   then tmux set -gq status-right "#($0 status)${clean:+ $clean}"
   else tmux set -gq status-right "$clean"

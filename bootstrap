@@ -30,4 +30,4 @@ dotify() {
 
 # let the lord do the linking
 dotify "config" ".config"
-dotify "bin" "bin"
+dotify "local" ".local"
